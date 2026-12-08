@@ -1,0 +1,8 @@
+- build a test website in vite with react and TypeScript
+- the website should have a few questions 15-20 on a page and scrolling to see more.
+- next page button to navigate to the next set of questions.
+- use the Dementia_Practice_Test.md to reference the questions and answers.
+- there should be a button to toggle between instant feedback where the user can see if their answer is correct immediately after selecting an option, and a mode where feedback is given at the end of the test. If the user is in instant feedback mode and they get it wrong, the can click a button to reveal answer.
+- The website should have a progress bar to show how many questions have been answered and how many are left.
+- shuffle mode should be implemented to randomize the order of questions. The default is in order, but the user can toggle shuffle mode on or off.
+- in the future i will add a second practice test, so i want this app to support a new data source and i can select which test to take from a dropdown menu. The app should be designed in a way that adding new tests is easy and does not require major changes to the codebase.
