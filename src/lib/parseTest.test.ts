@@ -82,12 +82,39 @@ describe('parseTest: Dementia practice test', () => {
   })
 })
 
+describe('parseTest: RHD practice test', () => {
+  const rhd = parseTest('RHD_Practice_Test', readFileSync(join(testsDir, 'RHD_Practice_Test.md'), 'utf8'))
+  const count = (k: string) => rhd.questions.filter((q) => q.kind === k).length
+
+  it('reads all 116 questions with the expected kinds', () => {
+    expect(rhd.title).toBe('Right Hemisphere Disorder (RHD): Practice Test')
+    expect(rhd.questions.map((q) => q.number)).toEqual(Array.from({ length: 116 }, (_, i) => i + 1))
+    expect(count('mc')).toBe(34)
+    expect(count('tf')).toBe(11)
+    expect(count('matching')).toBe(7)
+  })
+
+  it('parses answers with explanations and case studies', () => {
+    const q = (n: number) => rhd.questions.find((x) => x.number === n)!
+    expect(q(33).correctOption).toBe('B')
+    expect(q(33).explanation).toMatch(/^Allocentric/)
+    expect(q(64).correctOption).toBe('True')
+    expect(q(6).correctPairs).toEqual({ 1: 'B', 2: 'C', 3: 'D', 4: 'A' })
+    expect(q(113).label).toBe('Case')
+    expect(q(116).part).toBe('Part 9: Case Studies')
+  })
+})
+
 describe('parseTest: every test file', () => {
   for (const file of readdirSync(testsDir).filter((f) => f.endsWith('.md'))) {
     it(`${file} has questions, each with an answer`, () => {
       const t = parseTest(file, readFileSync(join(testsDir, file), 'utf8'))
       expect(t.questions.length).toBeGreaterThan(0)
-      for (const q of t.questions) expect(q.answer, `answer for #${q.number}`).not.toBe('')
+      for (const q of t.questions) {
+        expect(q.answer, `answer for #${q.number}`).not.toBe('')
+        if (q.kind === 'mc')
+          expect(q.options!.map((o) => o.key), `key for #${q.number}`).toContain(q.correctOption)
+      }
     })
   }
 })
